@@ -1,0 +1,23 @@
+name: Релиз
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Сборка и тесты
+        run: ./gradlew build -Pversion="${GITHUB_REF_NAME#v}"
+      - name: Публикация
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "build/libs/legacy-random-fix-$version.jar" --title "Legacy Random Fix $version" --notes "Мод для Fabric, Minecraft 26.1–26.4.1: убирает вылет «Accessing LegacyRandomSource from multiple threads». Положите jar в папку mods. Нужен Fabric Loader 0.20.1 или новее."
