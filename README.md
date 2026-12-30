@@ -55,4 +55,4 @@ java.lang.IllegalStateException: Accessing LegacyRandomSource from multiple thre
 
 ## Лицензия
 
-[MIT](LICENSE). Кода Subtle Effects в моде нет.
+[MIT](LICENSE).
