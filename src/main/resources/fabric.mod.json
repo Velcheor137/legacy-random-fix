@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "legacy_random_fix",
+	"version": "${version}",
+	"name": "Legacy Random Fix",
+	"description": "Fixes the \"Accessing LegacyRandomSource from multiple threads\" crash.",
+	"authors": ["Velcheor137"],
+	"contact": {
+		"sources": "https://github.com/Velcheor137/legacy-random-fix",
+		"issues": "https://github.com/Velcheor137/legacy-random-fix/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"mixins": ["legacy_random_fix.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.1 <=26.4.1"
+	}
+}

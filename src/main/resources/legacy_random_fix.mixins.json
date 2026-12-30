@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "io.github.velcheor137.legacyrandomfix.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["LegacyRandomSourceMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
